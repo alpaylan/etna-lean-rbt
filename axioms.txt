@@ -1,0 +1,162 @@
+== EtnaLean/RBT/Lib/Axioms.lean
+'RBT.SpecLib.every_eq_true' depends on axioms: [propext, Quot.sound]
+'RBT.SpecLib.isBST_T_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecLib.sorted_toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecLib.isBST_iff_sorted_toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecLib.eq_of_sorted_of_L_find_eq' depends on axioms: [propext, Quot.sound]
+'RBT.SpecLib.noRedRed_T_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecLib.blackHeightGo_snd' depends on axioms: [propext, Quot.sound]
+'RBT.SpecLib.consistentBlackHeight_T_iff' depends on axioms: [propext, Quot.sound]
+'RBT.SpecLib.isRBT_iff' depends on axioms: [propext]
+'RBT.Sf.find_eq_L_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.isRBT_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.toList_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.find_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.toList_join_' depends on axioms: [propext]
+'RBT.Sf.toList_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.balLeft_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.balRight_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.join_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.del_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Sf.delete_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_InsertValid_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_InsertPost_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_InsertModel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_DeleteValid_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_DeletePost_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.SpecSf.prop_DeleteModel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/delete_4/Axioms.lean
+'RBT.Claims.delete_4.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_4.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_4.fix_correctness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_4.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_4.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/delete_5/Axioms.lean
+'RBT.Claims.delete_5.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.fix_correctness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.fix_soundness_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.fix_soundness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.delete_5.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/insert_1/Axioms.lean
+'RBT.Claims.insert_1.bug_soundness' depends on axioms: [propext, Quot.sound]
+'RBT.Claims.insert_1.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_1.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_1.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/insert_2/Axioms.lean
+'RBT.Claims.insert_2.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_2.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_2.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_2.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/insert_3/Axioms.lean
+'RBT.Claims.insert_3.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_3.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.insert_3.fix_soundness' depends on axioms: [propext, Quot.sound]
+'RBT.Claims.insert_3.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/miscolor_balLeft/Axioms.lean
+'RBT.Claims.miscolor_balLeft.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balLeft.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balLeft.fix_correctness_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_balLeft.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balLeft.fix_changes_on_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balLeft.fix_agrees_on_fcWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balLeft.exampleWitness_valid_member' depends on axioms: [propext]
+== EtnaLean/RBT/Claims/miscolor_balRight/Axioms.lean
+'RBT.Claims.miscolor_balRight.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balRight.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balRight.fix_correctness_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_balRight.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_balRight.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/miscolor_delete/Axioms.lean
+'RBT.Claims.miscolor_delete.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.fix_correctness_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_delete.fix_soundness_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.fix_refinement' depends on axioms: [propext, Quot.sound]
+'RBT.Claims.miscolor_delete.P_iff_POut' depends on axioms: [propext]
+'RBT.Claims.miscolor_delete.Pf_iff_POut' depends on axioms: [propext]
+'RBT.Claims.miscolor_delete.POut_congr_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_delete.fix_soundness_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.fix_soundness_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.footprint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.footprint_exact_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_delete.not_footprint_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.not_footprint_not_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_delete.collateral_passes_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/miscolor_insert/Axioms.lean
+'RBT.Claims.miscolor_insert.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_insert.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_insert.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_insert.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/miscolor_join_1/Axioms.lean
+'RBT.Claims.miscolor_join_1.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_correctness_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_soundness_refuted' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.footprint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_exact_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_join_1.not_r_fp_of_member' depends on axioms: [propext, Quot.sound]
+'RBT.Claims.miscolor_join_1.not_r_fp_not_member' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.collateral_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_soundness_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.P_iff_deleteValidOut' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.Pf_iff_deleteValidOut' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.deleteValidOut_congr_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.P_iff_Pf_of_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.fix_soundness_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/miscolor_join_2/Axioms.lean
+'RBT.Claims.miscolor_join_2.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.fix_correctness_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_join_2.fix_soundness_refuted' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_2.fix_soundness_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.P_iff_P_out' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_2.Pf_iff_P_out' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_2.P_out_congr_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_2.fix_soundness_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.footprint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.footprint_exact_refuted_without_fuel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RBT.Claims.miscolor_join_2.not_r_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_2.not_r_not_member' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_2.collateral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/no_balance_insert_1/Axioms.lean
+'RBT.Claims.no_balance_insert_1.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_1.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_1.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_1.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/no_balance_insert_2/Axioms.lean
+'RBT.Claims.no_balance_insert_2.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_2.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_2.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.no_balance_insert_2.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/swap_bc/Axioms.lean
+'RBT.Claims.swap_bc.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_bc.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_bc.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_bc.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EtnaLean/RBT/Claims/swap_cd/Axioms.lean
+'RBT.Claims.swap_cd.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_cd.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_cd.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.swap_cd.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]

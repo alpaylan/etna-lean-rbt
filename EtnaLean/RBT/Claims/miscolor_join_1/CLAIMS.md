@@ -1,0 +1,38 @@
+# RBT/miscolor_join_1 claims
+b: `k` occurs in `t` at a node `u = T _ l k _ r` whose facing spines (`l`'s right spine and `r`'s left spine) contain a pair of red nodes at the same black height `h` — with `h < bh(l)` strictly below `u`'s immediate children if `u` is the root of `t` — such that at least one of those two red nodes has another red node touching its facing spine below `h` (either on the spine below it or as an inward-facing child of a black node on that spine).
+
+| claim | status | theorem | note |
+|---|---|---|---|
+| BS | PROVED | `bug_soundness` | Holds **unconditionally** (no fuel bound needed): if `Sb.delete` runs out of fuel and returns `none`, `DeleteValid` evaluates to `some false`; if `Sb.del` returns `some o`, `del_sb_hit` / `join_sb_spec` show `consistentBlackHeight o = false`, which `blacken` preserves, so `isRBT (blacken o) = false`. |
+| FC | RESTRICTED (`2 * RBT.Sf.size x.t < fuel`); REFUTED without it | `fix_correctness`; `fix_correctness_refuted_without_fuel` | Under `2 * RBT.Sf.size x.t < fuel`, immediate from `RBT.SpecSf.prop_DeleteValid_valid`. Without the fuel bound, refuted by `fcWitness := ⟨leftChain 50000, 4⟩`, a valid RBT of black height `50002` placing `fsWitness.t` at left-spine depth `50000 = fuel / 2`: `member fcWitness = true`, while `Sf.del` spends 2 fuel per level and returns `none`, failing `DeleteValid`. |
+| FS | REFUTED | `fix_soundness_refuted` | Minimal 8-node concrete witness `fsWitness` (`t = T B (T R (T B E 0 0 E) 1 0 (T B (T R E 2 0 E) 3 0 E)) 4 0 (T R (T B E 5 0 E) 6 0 (T B E 7 0 E))`, `k = 4`), checked by `decide`. Deleting the root key hits the miscolored `(T R, T R)` arm only at the top level of `_join`; `Sb` colors the root's two children black while `Sf` leaves them red, and `blacken` produces a valid RBT in both cases (so `member = false` and `Sb ≠ Sf`). |
+| FS quantified: projection `α` | PROVED | `fix_soundness_alpha`, factoring lemma `deleteValidOut_congr_alpha` (with `P_iff_deleteValidOut`, `Pf_iff_deleteValidOut`, `P_iff_Pf_of_alpha`), corollary `fix_soundness_P` | `α (o : Option Tree) := o.map (fun t' => (toList t', isRBT t'))`. Holds **unconditionally** (no fuel bound): `Valid x → member x = false → α (Sb x.k x.t) = α (Sf x.k x.t)`. Factoring: `P` and `Pf` both equal `Holds (deleteValidOut x.t (S x.k x.t))`, which reads the output only through `α`, yielding `Valid x → member x = false → (P x ↔ Pf x)`. |
+| FS quantified: exact footprint `r_fp` | PROVED (sound direction unconditional); exact direction RESTRICTED (`2 * RBT.Sf.size x.t < fuel`) & REFUTED without it | `footprint_sound`, `footprint_exact`, `footprint_iff`, `footprint_exact_refuted_without_fuel`; `not_r_fp_of_member`, `not_r_fp_not_member`, `collateral_char` | **Clean pure-input footprint** (not control-flow): `r_fp x := checkAtKey false x.k x.t = false` (same pure spine-red check as `member = checkAtKey true x.k x.t`, removing the root-only `h < topBH` guard). `footprint_sound` (`Valid x → r_fp x → Sb = Sf`) holds without a fuel bound; `footprint_exact` (`Valid x → 2 * Sf.size x.t < fuel → ¬r_fp x → Sb ≠ Sf`) is refuted without fuel by `fcWitness` (both return `none`). Footprint vs `b`: `b ⊆ ¬r_fp` (`not_r_fp_of_member`), `¬r_fp ⊄ b` (`not_r_fp_not_member`, witnessed by `fsWitness`), and `¬r_fp \ b` consists **entirely of root-only collateral changes** (`collateral_char`: `x.t = T B (T R a1 ak av a2) x.k vy (T R b1 bk bv b2)` with a touching red below `a2`/`b1` and no strictly deeper facing red pair; both outputs are valid RBTs with the same `toList`, differing only in the root's children's colors; zero predicate incompleteness). |
+
+effort: BS 675 lines (+ 241 shared spine/congruence lines = 916 lines), FS (+ quant) 583 lines (+ 241 shared spine/congruence lines = 824 lines; + 190 lines for the shared symbolic fuel witness `fcWitness` used in both FC and `footprint_exact` without-fuel refutations; 1,744 lines total in `Claims.lean`). BS/FS uses Sf correctness? **no** for BS, FS refutation, projection `α` (`fix_soundness_alpha`, `deleteValidOut_congr_alpha`, `fix_soundness_P`), and `footprint_sound` (only `SpecLib` / `Tree` lemmas); **yes** for `footprint_exact` / `footprint_iff` (uses `RBT.SpecSf.prop_DeleteValid_valid` via `fix_correctness`, and `RBT.Sf.join_inv`) and for FC (`RBT.SpecSf.prop_DeleteValid_valid`).
+
+axioms:
+```
+'RBT.Claims.miscolor_join_1.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_correctness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_soundness_refuted' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.footprint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.footprint_exact_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.not_r_fp_of_member' depends on axioms: [propext, Quot.sound]
+'RBT.Claims.miscolor_join_1.not_r_fp_not_member' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.collateral_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.fix_soundness_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RBT.Claims.miscolor_join_1.P_iff_deleteValidOut' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.Pf_iff_deleteValidOut' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.deleteValidOut_congr_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.P_iff_Pf_of_alpha' depends on axioms: [propext]
+'RBT.Claims.miscolor_join_1.fix_soundness_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+what was hard:
+- **Relating the pure spine predicate to `_join`'s lockstep recursion:** Unlike the Rocq predicate (which recursively tracks `_join`'s control flow), the blind Lean predicate `hasFacingRedPair` computes `rightSpineReds l` and `leftSpineReds r` independently and pairs them by black height. Proving `rightSpineReds_bound` / `leftSpineReds_bound` (using `consistentBlackHeight` and `blackRoot` from `noRedRed`) yielded exact one-step unfolding equations (`hasFacingRedPair_RR`, `_RB`, `_BR`, `_BB`) that align the pure spine check with `_join`'s four non-empty color arms and also give a clean pure-input footprint `r_fp := checkAtKey false`.
+- **Making BS, `footprint_sound`, and `fix_soundness_alpha` unconditional (fuel-free) and `Lib/Sf`-free:** Quantifying `join_sb_spec` and `del_sb_hit` over `Sb.del ... = some o` (rather than proving totality under a fuel bound) eliminates the fuel hypothesis from BS completely, since fuel exhaustion (`none`) already violates `DeleteValid`. Similarly, `sf_join_black_children` proves in one case split (without induction or `Lib/Sf`) that when `Sf._join` on two black-rooted trees returns `some (T R b' _ _ c')`, both `b'` and `c'` are black-rooted, making `fix_soundness_alpha` both fuel-free and independent of `Lib/Sf`.
+- **Avoiding kernel deep recursion on `fuel = 100000`:** In Lean 4's kernel, unfolding `fuel` inside `simp` or reducing `leftChain 50000` during definitional equality checks hits `maxRecDepth`. Isolating `root_sf_delete` / `root_sb_delete` (rewriting `fuel = 99999 + 1` once) and proving `member_leftChain_pos` and `not_Pf_of_del_none` generically kept the entire build at ~2.2 s with no `maxRecDepth` override.
