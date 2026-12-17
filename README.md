@@ -28,7 +28,7 @@ Directly, on the code currently active in `Impl.lean`:
 ```
 lake build
 lake exe etna list
-lake exe etna RBT active <property|all> <strategy> [--seed N] [--size N] [--attempts N]
+lake exe etna RBT active <property|all> <strategy> [--seed N] [--size N] [--attempts N] [--shrink] [--shrink-steps N]
 lake exe etna RBT active all bespoke --seed 0 --attempts 2000
 ```
 
@@ -46,9 +46,14 @@ The workload has a single variant, `active`: whatever code is active in `Impl.le
 correct code when no mutation is set). The name is this repo's choice; etna-cli does not
 interpret it (`steps.json` passes it literally). One JSON line per (property, strategy) run,
 on stdout: `{"workload", "variant", "property", "strategy", "seed", "size", "attempts", "tests",
-"discards", "gen_errors", "foundbug", "time_s", "counterexample"}`; `counterexample` is the
-list of the inputs' `repr`s, in the test's argument order, or `null`. The default is
-`--attempts 200000`, `--size 10`, `--seed 0`. A run is deterministic per seed.
+"discards", "gen_errors", "status", "foundbug", "time_s", "counterexample"}`, plus `"shrunk"`
+with `--shrink`. `status` is etna-cli's: `FoundBug`, `GaveUp` (every attempt discarded) or
+`Passed`. `counterexample` is the list of the inputs' `repr`s, in the test's argument order, or
+`null`. With `--shrink`, a found run also prints `shrunk`: the counterexample after greedy
+shrinking (at most `--shrink-steps` steps, default 10000), itself a failing input; shrinking
+does not change the run's generation, `tests` or `counterexample`. The shrinkers are derived
+`Shrinkable` instances for `Color` and `Tree` (`Strategies.lean`) and Plausible's for `Int`. The
+default is `--attempts 200000`, `--size 10`, `--seed 0`. A run is deterministic per seed.
 
 ## Layout
 
@@ -112,16 +117,20 @@ discard), as in `etna-rocq-rbt`.
 `miscolor_delete`, `miscolor_balLeft`, `miscolor_balRight`, `miscolor_join_1`,
 `miscolor_join_2`, `no_balance_insert_1`, `no_balance_insert_2`, `swap_bc`, `swap_cd`.
 
-`etna.toml` lists, per mutation, every property the campaign found, with one witness each: the
-`counterexample` of a found run in `results/rbt-seed0.jsonl` (the shortest one when both
-strategies found it), as a JSON array of the inputs' Lean `repr`s in argument order.
+`etna.toml` lists, per mutation, every property the campaign found, with one witness each: a
+shrunk counterexample from the seed-0 campaign. For a found run in `results/rbt-seed0.jsonl`
+(the one with the shortest `counterexample` when both strategies found it), the witness is the
+`shrunk` value of that row rerun with `--shrink` (same property, strategy, seed, size and
+attempts), as a JSON array of the inputs' Lean `repr`s in argument order, with each `repr`'s
+whitespace collapsed to single spaces.
 
 In `results/rbt-seed0.jsonl`, `variant` names the mutant under test (`Sf`: the correct code).
 The campaign ran in the port, where each mutant was its own module; here a row is reproduced by
 `marauders set --variant <variant>` (nothing for `Sf`), `lake build`, and
 `lake exe etna RBT active <property> <strategy> --seed <seed> --size <size> --attempts <attempts>`,
-which gives the same `foundbug`, `counterexample` and `tests` (the printed `variant` is
-`active`).
+which gives the same `foundbug`, `counterexample` and `tests`, with `status` `FoundBug` for
+the found rows (the printed `variant` is `active`; the campaign's rows predate the `status`
+field).
 
 ## Campaign results
 
@@ -152,10 +161,6 @@ branch; see its `PROOFS.md`.
 
 ## Open questions
 
-- **Result protocol.** The runner (etna-lean-lib's `Etna.runMain`) prints `foundbug` (a
-  boolean) and no `status` field; ETNA's result protocol expects `status` (`FoundBug`,
-  `Finished`, ...). etna-cli records any JSON object on stdout, so the runs are stored, but
-  status-based reports need a mapping (in the library or an adapter).
 - **Mutation sets.** A test with more than one mutation activates all of them in `Impl.lean`
   (one `set_variant` each) and the runner tests the combined code; the campaign and
   `etna.toml`'s tasks only cover single mutations, and of two mutants of the same variation
