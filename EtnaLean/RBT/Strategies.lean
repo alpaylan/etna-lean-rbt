@@ -20,6 +20,12 @@ open Plausible RBT Color Tree Etna
 deriving instance Arbitrary for Color
 deriving instance Arbitrary for Tree
 
+/-! Shrinking (`--shrink`): `Tree` is the strategies' input type passed to `forAll` (the key
+and value arguments are `Int`, which has Plausible's instance); its derived shrinker needs
+`Color`'s. -/
+deriving instance Shrinkable for Color
+deriving instance Shrinkable for Tree
+
 /-! The generator-only correct insert: a copy of the base code of `Impl.lean`'s `blacken`,
 `balance`, `ins` and `insert`, not subject to mutation, as in the port's campaign. -/
 

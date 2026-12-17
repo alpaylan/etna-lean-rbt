@@ -3,7 +3,7 @@ open Lake DSL
 
 package «etna-lean-rbt» where
 
-require «etna-lean-lib» from git "https://github.com/alpaylan/etna-lean-lib" @ "f5bc6716b41a4c03290dbd1cfb9fa3a3f86518de"
+require «etna-lean-lib» from git "https://github.com/alpaylan/etna-lean-lib" @ "f72e65236e8881ec5813c2615525ee85e03bdfa0"
 
 /-- The RBT workload: the implementation with its mutants as marauders variations (`Impl`),
 the properties (`Spec`), the strategies and the runner's workload (`Registry`). Only these
