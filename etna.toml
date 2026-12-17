@@ -4,6 +4,8 @@ description = "Red-Black Tree property-based testing workload (Lean 4 port of ET
 strategies = [
   "bespoke",
   "typeBased",
+  "basaltDirect",
+  "basaltByInsertion",
 ]
 
 mutations = [
