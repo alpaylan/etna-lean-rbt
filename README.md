@@ -45,7 +45,7 @@ marauders reset --path EtnaLean/RBT/Impl.lean
 The workload has a single variant, `active`: whatever code is active in `Impl.lean` (the
 correct code when no mutation is set). The name is this repo's choice; etna-cli does not
 interpret it (`steps.json` passes it literally). One JSON line per (property, strategy) run,
-on stdout: `{"workload", "variant", "property", "strategy", "seed", "size", "attempts", "tests",
+on stdout: `{"variant", "property", "strategy", "seed", "size", "attempts", "tests",
 "discards", "gen_errors", "status", "foundbug", "time_s", "counterexample"}`, plus `"shrunk"`
 with `--shrink`. `status` is etna-cli's: `FoundBug`, `GaveUp` (every attempt discarded) or
 `Passed`. `counterexample` is the list of the inputs' `repr`s, in the test's argument order, or
