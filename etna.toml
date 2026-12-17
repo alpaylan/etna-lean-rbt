@@ -24,6 +24,23 @@ mutations = [
   "swap_cd",
 ]
 
+# Baseline: no mutation active (marauders reset_all), i.e. the correct code; every property
+# should pass.
+[[tasks]]
+mutations = []
+tasks = [
+  { property = "InsertValid" },
+  { property = "DeleteValid" },
+  { property = "InsertPost" },
+  { property = "DeletePost" },
+  { property = "InsertModel" },
+  { property = "DeleteModel" },
+  { property = "InsertInsert" },
+  { property = "InsertDelete" },
+  { property = "DeleteInsert" },
+  { property = "DeleteDelete" },
+]
+
 [[tasks]]
 mutations = ["delete_4"]
 tasks = [
@@ -34,6 +51,16 @@ tasks = [
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -16 -20)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 183, symbol = "RBT.Impl.del" }]
+
+[tasks.bug]
+short_name = "delete_4"
+invariant = "delete x t must return t's bindings without x; every other binding of t is kept."
+how_triggered = "In del, the two recursive branches return del x a f' (resp. del x b f') instead of going through delLeft/delRight, so deleting a key that is not at the node drops the node and its whole other subtree (deleting an absent key from a one-node tree returns E)."
+
 [[tasks]]
 mutations = ["insert_1"]
 tasks = [
@@ -42,6 +69,16 @@ tasks = [
   { property = "InsertInsert", witnesses = [{ input = "(RBT.Tree.E 0 1 0 0)" }] },
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 68, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "insert_1"
+invariant = "insert x vx t must return t's bindings with x bound to vx (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "In ins, the non-empty case returns the red singleton T R E x vx E, so inserting into a non-empty tree discards all of its bindings."
 
 [[tasks]]
 mutations = ["insert_2"]
@@ -53,6 +90,16 @@ tasks = [
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 0 1 0)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 72, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "insert_2"
+invariant = "insert x vx t must return t's bindings with x bound to vx (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "In ins, the y < x branch is missing: whenever x is not below the node's key y, the node is rebuilt as T rb a y vx b, so a key greater than y is never inserted into the right subtree; instead y gets the new value and the new key is lost."
+
 [[tasks]]
 mutations = ["insert_3"]
 tasks = [
@@ -61,6 +108,16 @@ tasks = [
   { property = "InsertInsert", witnesses = [{ input = "(RBT.Tree.E -2 -2 0 1)" }] },
   { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) -6 -6 1)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 77, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "insert_3"
+invariant = "insert x vx t must return t's bindings with x bound to vx (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "In ins, the equal-key case returns T rb a y vy b, keeping the old value vy instead of vx, so inserting a key that is already present does not update its value."
 
 [[tasks]]
 mutations = ["delete_5"]
@@ -72,6 +129,16 @@ tasks = [
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -16 -20)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 189, symbol = "RBT.Impl.del" }]
+
+[tasks.bug]
+short_name = "delete_5"
+invariant = "delete x t must return t's bindings without x; every other binding of t is kept."
+how_triggered = "In del, the two comparisons are swapped: y < x goes to delLeft and x < y to delRight, so a key that is not at the node is searched for in the wrong subtree and is not removed (the rebalancing on the way back can still reshape the tree)."
+
 [[tasks]]
 mutations = ["miscolor_insert"]
 tasks = [
@@ -80,11 +147,31 @@ tasks = [
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 58, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "miscolor_insert"
+invariant = "insert must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input plus the inserted one."
+how_triggered = "ins creates a new leaf black (T B E x vx E) instead of red. insert only blackens the root, so inserting into a non-empty tree puts one more black node on the path to the new leaf than on the other paths: the black heights differ."
+
 [[tasks]]
 mutations = ["miscolor_delete"]
 tasks = [
   { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.E)) 0)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 225, symbol = "RBT.Impl.delete" }]
+
+[tasks.bug]
+short_name = "miscolor_delete"
+invariant = "delete must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input minus the deleted key."
+how_triggered = "delete returns del x t fuel directly instead of blackening its result, so whenever del returns a tree with a red root, the result violates the black-root invariant."
 
 [[tasks]]
 mutations = ["miscolor_balLeft"]
@@ -93,6 +180,16 @@ tasks = [
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-16) 0 (RBT.Tree.E)) (-15) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E)))) -11 -16)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 110, symbol = "RBT.Impl.balLeft" }]
+
+[tasks.bug]
+short_name = "miscolor_balLeft"
+invariant = "delete must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input minus the deleted key."
+how_triggered = "In balLeft's case of a red right sibling T R (T B a y vy b) z vz c, c is passed to balance without being reddened (the original binds c' := redden c), so c keeps one black node too many and the rebuilt right subtree has unequal black heights; reached when a deletion from a left subtree needs this rebalancing case."
+
 [[tasks]]
 mutations = ["miscolor_balRight"]
 tasks = [
@@ -100,11 +197,31 @@ tasks = [
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 11 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 16 0 (RBT.Tree.E))) 17 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))) 11 19)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 126, symbol = "RBT.Impl.balRight" }]
+
+[tasks.bug]
+short_name = "miscolor_balRight"
+invariant = "delete must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input minus the deleted key."
+how_triggered = "In balRight's case of a red left sibling T R a x vx (T B b y vy c), a is passed to balance without being reddened (the original binds a' := redden a), so a keeps one black node too many and the rebuilt left subtree has unequal black heights; reached when a deletion from a right subtree needs this rebalancing case."
+
 [[tasks]]
 mutations = ["miscolor_join_1"]
 tasks = [
   { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-15) 0 (RBT.Tree.E)) (-13) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) (-5) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-3) 0 (RBT.Tree.E))))) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E))) 5 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)))) -2)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 145, symbol = "RBT.Impl._join" }]
+
+[tasks.bug]
+short_name = "miscolor_join_1"
+invariant = "delete must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input minus the deleted key."
+how_triggered = "In _join of two red trees, when joining the inner subtrees gives a red root T R b' z vz c', the mutant builds T R (T B a x vx b') z vz (T B c' y vy d), painting x and y black instead of red; this adds a black node to every path through the joined tree, so deleting a node whose children reach this join case leaves unequal black heights."
 
 [[tasks]]
 mutations = ["miscolor_join_2"]
@@ -112,6 +229,16 @@ tasks = [
   { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))) -1)" }] },
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 15 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 19 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E))) 15 20)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 157, symbol = "RBT.Impl._join" }]
+
+[tasks.bug]
+short_name = "miscolor_join_2"
+invariant = "delete must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input minus the deleted key."
+how_triggered = "In _join of two black trees, when joining the inner subtrees gives a red root T R b' z vz c', the mutant builds T R (T R a x vx b') z vz (T R c' y vy d), painting x and y red instead of black; the result has red nodes with red children and one black node fewer on its paths, so deleting a node whose children reach this join case gives an invalid tree."
 
 [[tasks]]
 mutations = ["no_balance_insert_1"]
@@ -121,6 +248,16 @@ tasks = [
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-1) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 18 1 0)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 83, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "no_balance_insert_1"
+invariant = "insert must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input plus the inserted one."
+how_triggered = "In ins, the x < y branch rebuilds the node as T rb (ins x vx a) y vy b without calling balance, so a red node inserted below a red left child is never rotated away and the tree keeps a red node with a red child."
+
 [[tasks]]
 mutations = ["no_balance_insert_2"]
 tasks = [
@@ -128,6 +265,16 @@ tasks = [
   { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 4 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 15 0 (RBT.Tree.E)) 19 0 (RBT.Tree.E)))) 17 2 0)" }] },
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 9 0 (RBT.Tree.E)))) -4 6 0)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 89, symbol = "RBT.Impl.ins" }]
+
+[tasks.bug]
+short_name = "no_balance_insert_2"
+invariant = "insert must return a valid red-black tree (a red-black tree has the BST order, a black root, no red node with a red child, and the same number of black nodes on every root-to-leaf path) with the bindings of the input plus the inserted one."
+how_triggered = "In ins, the y < x branch rebuilds the node as T rb a y vy (ins x vx b) without calling balance, so a red node inserted below a red right child is never rotated away and the tree keeps a red node with a red child."
 
 [[tasks]]
 mutations = ["swap_bc"]
@@ -144,6 +291,16 @@ tasks = [
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E))) (-9) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-7) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)))) 0 -11)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 46, symbol = "RBT.Impl.balance" }]
+
+[tasks.bug]
+short_name = "swap_bc"
+invariant = "balance must keep the BST order of its subtrees (and their bindings) while removing a red-red violation, so that insert and delete return a valid red-black tree with the right bindings."
+how_triggered = "In balance's case B, a, x, vx, T R (T R b y vy c) z vz d, the mutant builds T B a x vx c and T B b z vz d instead of T B a x vx b and T B c z vz d: b (keys between x and y) and c (keys between y and z) are swapped, so after an insert or delete rebalances through this case the tree is no longer a BST and lookups and later operations go wrong."
+
 [[tasks]]
 mutations = ["swap_cd"]
 tasks = [
@@ -158,3 +315,13 @@ tasks = [
   { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-3) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))) 8 2 0)" }] },
   { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-9) 0 (RBT.Tree.E)) (-4) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 13 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 14 0 (RBT.Tree.E)))) 0 3)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/RBT/Impl.lean"]
+locations = [{ file = "EtnaLean/RBT/Impl.lean", line = 38, symbol = "RBT.Impl.balance" }]
+
+[tasks.bug]
+short_name = "swap_cd"
+invariant = "balance must keep the BST order of its subtrees (and their bindings) while removing a red-red violation, so that insert and delete return a valid red-black tree with the right bindings."
+how_triggered = "In balance's case B, T R (T R a x vx b) y vy c, z, vz, d, the mutant builds T B d z vz c instead of T B c z vz d: c (keys between y and z) and d (keys above z) are swapped around z, so after an insert or delete rebalances through this case the tree is no longer a BST and lookups and later operations go wrong."

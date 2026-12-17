@@ -124,6 +124,11 @@ shrunk counterexample from the seed-0 campaign. For a found run in `results/rbt-
 attempts), written as `(arg1 arg2 ...)`: the inputs' Lean `repr`s in argument order, whitespace
 collapsed, each non-atomic argument in parentheses (the same form as the Rocq workloads).
 
+`etna.toml` starts with a baseline group (`mutations = []`, all 10 properties, no witnesses), so
+etna-cli runs the correct code too. Each mutation group has a `[tasks.injection]` block (`kind =
+"marauders"`, the line of the variant's header in `EtnaLean/RBT/Impl.lean` and the function it is
+in) and a `[tasks.bug]` block (the invariant the mutant breaks, and how, written from the code).
+
 In `results/rbt-seed0.jsonl`, `variant` names the mutant under test (`Sf`: the correct code).
 The campaign ran in the port, where each mutant was its own module; here a row is reproduced by
 `marauders set --variant <variant>` (nothing for `Sf`), `lake build`, and
