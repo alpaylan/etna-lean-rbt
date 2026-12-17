@@ -9,7 +9,8 @@ github.com/jwshii/etna), with all 15 mutants. (`no_balance_insert_2` uses `ins x
 Mutants are marauders variations (github.com/alpaylan/marauders, Lean comment syntax with the
 marker `|`), so ETNA's tooling (`marauders`, etna-cli) can list and activate them:
 
-- a line `/-| -/` starts a variation; the correct (base) code follows;
+- a line `/-| name -/` starts the variation `name` (named after the function it is in); the
+  correct (base) code follows;
 - each variant is a header line (`/-`, then `||`, the variant name, and `-/`), then its code in
   a block comment that opens with a line `/-|` and closes with a line `-/`;
 - a line `/- |-/` ends the variation.
@@ -32,7 +33,7 @@ def redden : Tree → Option Tree
 
 def balance (col : Color) (tl : Tree) (key val : Int) (tr : Tree) : Tree :=
   match col, tl, key, val, tr with
-  /-| -/
+  /-| balance_1 -/
   | B, T R (T R a x vx b) y vy c, z, vz, d => T R (T B a x vx b) y vy (T B c z vz d)
   /-|| swap_cd -/
   /-|
@@ -40,7 +41,7 @@ def balance (col : Color) (tl : Tree) (key val : Int) (tr : Tree) : Tree :=
   -/
   /- |-/
   | B, T R a x vx (T R b y vy c), z, vz, d => T R (T B a x vx b) y vy (T B c z vz d)
-  /-| -/
+  /-| balance_2 -/
   | B, a, x, vx, T R (T R b y vy c) z vz d => T R (T B a x vx b) y vy (T B c z vz d)
   /-|| swap_bc -/
   /-|
@@ -52,7 +53,7 @@ def balance (col : Color) (tl : Tree) (key val : Int) (tr : Tree) : Tree :=
 
 def ins (x vx : Int) : Tree → Tree
   | E =>
-    /-| -/
+    /-| ins_leaf -/
     T R E x vx E
     /-|| miscolor_insert -/
     /-|
@@ -60,7 +61,7 @@ def ins (x vx : Int) : Tree → Tree
     -/
     /- |-/
   | T rb a y vy b =>
-    /-| -/
+    /-| ins_node -/
     if x < y then balance rb (ins x vx a) y vy b
     else if y < x then balance rb a y vy (ins x vx b)
     else T rb a y vx b
@@ -102,7 +103,7 @@ def balLeft (tl : Tree) (k v : Int) (tr : Tree) : Option Tree :=
   | T R a x vx b, y, vy, c => some (T R (T B a x vx b) y vy c)
   | bl, x, vx, T B a y vy b => some (balance B bl x vx (T R a y vy b))
   | bl, x, vx, T R (T B a y vy b) z vz c =>
-    /-| -/
+    /-| balLeft -/
     do
       let c' ← redden c
       some (T R (T B bl x vx a) y vy (balance B b z vz c'))
@@ -118,7 +119,7 @@ def balRight (tl : Tree) (k v : Int) (tr : Tree) : Option Tree :=
   | a, x, vx, T R b y vy c => some (T R a x vx (T B b y vy c))
   | T B a x vx b, y, vy, bl => some (balance B (T R a x vx b) y vy bl)
   | T R a x vx (T B b y vy c), z, vz, bl =>
-    /-| -/
+    /-| balRight -/
     do
       let a' ← redden a
       some (T R (balance B a' x vx b) y vy (T B c z vz bl))
@@ -139,7 +140,7 @@ def _join (t1 t2 : Tree) : Nat → Option Tree
       match _join b c f' with
       | none => none
       | some (T R b' z vz c') =>
-        /-| -/
+        /-| join_1 -/
         some (T R (T R a x vx b') z vz (T R c' y vy d))
         /-|| miscolor_join_1 -/
         /-|
@@ -151,7 +152,7 @@ def _join (t1 t2 : Tree) : Nat → Option Tree
       match _join b c f' with
       | none => none
       | some (T R b' z vz c') =>
-        /-| -/
+        /-| join_2 -/
         some (T R (T B a x vx b') z vz (T B c' y vy d))
         /-|| miscolor_join_2 -/
         /-|
@@ -175,7 +176,7 @@ def del (x : Int) (s : Tree) : Nat → Option Tree
     match s with
     | E => some E
     | T _ a y vy b =>
-      /-| -/
+      /-| del -/
       if x < y then delLeft x a y vy b f'
       else if y < x then delRight x a y vy b f'
       else join a b
@@ -217,7 +218,7 @@ def delRight (x : Int) (dl : Tree) (dy dvy : Int) (dr : Tree) : Nat → Option T
 end
 
 def delete (x : Int) (t : Tree) : Option Tree :=
-  /-| -/
+  /-| delete -/
   do
     let t' ← del x t fuel
     some (blacken t')
