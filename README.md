@@ -147,6 +147,61 @@ and `typeBased` strategies. `Sf` passes all 10 properties under both strategies.
   tasks found (plus 2 extra finds: `delete_5`/`miscolor_insert` × `InsertDelete`). `bespoke`
   caught all 60/60; `typeBased` caught 27/60.
 
+## Basalt strategies
+
+Two more strategies, `basaltDirect` and `basaltByInsertion`, run the same 10 properties (the active
+`Impl.lean`'s `Spec.props`, called, not copied) under [Basalt](https://github.com/hgoldstein95/basalt)
+(commit `ffca97ec79534b2f75b50058cfb8655a24416920`, MIT), a library of random generators for PBT.
+
+**Packaging.** Basalt requires Mathlib (`v4.36.0`) and SplitMix, so it lives in its own Lake package,
+`basalt/`: it requires this workload (`require «etna-lean-rbt» from ".."`, which brings
+etna-lean-lib) and Basalt. The root package does not depend on it and stays Mathlib-free.
+
+**Generators** (`basalt/BasaltRbt/Gen.lean`; Basalt has no red-black tree example, so both are
+written for this workload). Neither calls `Impl.lean`, so the input distribution does not depend on
+the active mutant.
+
+- `basaltByInsertion`: the Basalt version of `bespoke`: a size `sz ∈ [1, 20]`, `sz` key-value pairs
+  (keys in `[-20, 20]`, values in `[-10, 10]`), inserted into `E` with a private, generator-only copy
+  of the correct insert.
+- `basaltDirect`: red-black trees built directly, in the spirit of Michael Hicks' direct BST
+  generator ([mwhicks1/etna-lean-bst-basalt](https://github.com/mwhicks1/etna-lean-bst-basalt)) and
+  Basalt's `BasaltExamples/BST/Weighted.lean`: a black height in `[0, 5]`, then `Tree.genRB`, which
+  draws each node's key from the interval its ancestors leave. Every result is a BST with keys in
+  `[-20, 20]`, black-balanced, with no red node having a red child and a black root (checked on 10^5
+  samples: all satisfy the workload's own validity predicate).
+
+Each property draws its arguments in its argument order, the trees from the generator, keys from
+`[-20, 20]` and values from `[-10, 10]` (as `bespoke` does), then `assume`s on `none` and `check`s on
+`some b` (`basalt/BasaltRbt/Props.lean`).
+
+**Running.** Before the first Basalt run in a checkout (for etna-cli: in its copy of the workload,
+before any Basalt experiment), fetch Mathlib's build cache in `basalt/`:
+
+```
+cd basalt
+lake exe cache get
+lake build
+lake exe etna_basalt RBT active <property|all> <basaltDirect|basaltByInsertion> [--seed N] [--attempts N]
+```
+
+The JSON line is the root runner's; a run is deterministic in its seed and attempt budget (Basalt's
+generator is reseeded with `SplitMix.ofSeed seed` before each property). There is no `--shrink`.
+`steps.json` dispatches on the strategy (a `Match` over the tags `plausible` and `basalt`): the
+Plausible strategies run `lake exe etna ...` at the root, the Basalt ones `lake exe etna_basalt ...`
+in `basalt/`. The build step is the root's `lake build` alone (etna-cli's build steps do not get the
+strategy), so the first Basalt solve after each mutation rebuilds `BasaltRbt` inside etna-cli's
+timeout; the runner's `time_s` does not include that build.
+
+**Results.** `results/rbt-basalt-seed0.jsonl`: every (variant, property, Basalt strategy), seed 0,
+10^5 attempts per run (`variant` is the activated mutant, `Sf` for the base code).
+
+- Base code: all 20 runs `Passed`, no discards.
+- Under each of the two strategies, the failures found are exactly the 60 (mutation, property) pairs
+  of `etna.toml`'s task list: none missing, none extra. Median tests to the failure: 28
+  (`basaltDirect`) and 39.5 (`basaltByInsertion`); the most is 12049 (`miscolor_balLeft` /
+  DeleteDelete under `basaltDirect`).
+
 ## Findings about ETNA's RBT workload
 
 - **Two finds outside ETNA's task list.** `delete_5` × `InsertDelete` and `miscolor_insert` ×
