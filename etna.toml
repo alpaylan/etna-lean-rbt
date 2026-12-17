@@ -27,134 +27,134 @@ mutations = [
 [[tasks]]
 mutations = ["delete_4"]
 tasks = [
-  { property = "DeletePost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-5) 0 (RBT.Tree.E)\", \"0\", \"-5\"]" }] },
-  { property = "DeleteModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"1\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.E\", \"0\", \"1\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.E\", \"0\", \"1\", \"0\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))\", \"-16\", \"-20\"]" }] },
+  { property = "DeletePost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-5) 0 (RBT.Tree.E)) 0 -5)" }] },
+  { property = "DeleteModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "(RBT.Tree.E 0 1 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "(RBT.Tree.E 0 1 0)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -16 -20)" }] },
 ]
 
 [[tasks]]
 mutations = ["insert_1"]
 tasks = [
-  { property = "InsertPost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)\", \"0\", \"-10\", \"0\"]" }] },
-  { property = "InsertModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"1\", \"0\"]" }] },
-  { property = "InsertInsert", witnesses = [{ input = "[\"RBT.Tree.E\", \"0\", \"1\", \"0\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"-5\", \"-5\", \"0\"]" }] },
+  { property = "InsertPost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)) 0 -10 0)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "(RBT.Tree.E 0 1 0 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["insert_2"]
 tasks = [
-  { property = "InsertPost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)\", \"0\", \"0\", \"0\"]" }] },
-  { property = "InsertModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"1\", \"0\"]" }] },
-  { property = "InsertInsert", witnesses = [{ input = "[\"RBT.Tree.E\", \"0\", \"1\", \"0\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)\", \"0\", \"-10\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"0\", \"1\", \"0\"]" }] },
+  { property = "InsertPost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)) 0 0 0)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "(RBT.Tree.E 0 1 0 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)) 0 -10 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 0 1 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["insert_3"]
 tasks = [
-  { property = "InsertPost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)\", \"-6\", \"-6\", \"1\"]" }] },
-  { property = "InsertModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)\", \"-2\", \"1\"]" }] },
-  { property = "InsertInsert", witnesses = [{ input = "[\"RBT.Tree.E\", \"-2\", \"-2\", \"0\", \"1\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)\", \"-6\", \"-6\", \"1\"]" }] },
+  { property = "InsertPost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) -6 -6 1)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)) -2 1)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "(RBT.Tree.E -2 -2 0 1)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) -6 -6 1)" }] },
 ]
 
 [[tasks]]
 mutations = ["delete_5"]
 tasks = [
-  { property = "DeletePost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 11 0 (RBT.Tree.E)) 14 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))\", \"11\", \"11\"]" }] },
-  { property = "DeleteModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.E)\", \"-10\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 6 0 (RBT.Tree.E)\", \"1\", \"6\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"-5\", \"-5\", \"0\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))\", \"-16\", \"-20\"]" }] },
+  { property = "DeletePost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 11 0 (RBT.Tree.E)) 14 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 11 11)" }] },
+  { property = "DeleteModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-10) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.E)) -10)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 6 0 (RBT.Tree.E)) 1 6 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-16) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -16 -20)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_insert"]
 tasks = [
-  { property = "InsertValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"1\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"-5\", \"-5\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)\", \"-5\", \"-5\", \"0\"]" }] },
+  { property = "InsertValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) -5 -5 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_delete"]
 tasks = [
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.E)\", \"0\"]" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.E)) 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_balLeft"]
 tasks = [
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-3) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 3 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 4 0 (RBT.Tree.E)))\", \"-3\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-16) 0 (RBT.Tree.E)) (-15) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E)))\", \"-11\", \"-16\"]" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-3) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 3 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 4 0 (RBT.Tree.E)))) -3)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-16) 0 (RBT.Tree.E)) (-15) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E)))) -11 -16)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_balRight"]
 tasks = [
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-9) 0 (RBT.Tree.E)) (-7) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E))) (-5) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E))\", \"-4\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 11 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 16 0 (RBT.Tree.E))) 17 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))\", \"11\", \"19\"]" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-9) 0 (RBT.Tree.E)) (-7) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E))) (-5) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E))) -4)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 11 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 16 0 (RBT.Tree.E))) 17 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))) 11 19)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_join_1"]
 tasks = [
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-15) 0 (RBT.Tree.E)) (-13) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) (-5) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-3) 0 (RBT.Tree.E))))) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E))) 5 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)))\", \"-2\"]" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-15) 0 (RBT.Tree.E)) (-13) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-6) 0 (RBT.Tree.E)) (-5) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-3) 0 (RBT.Tree.E))))) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E))) 5 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)))) -2)" }] },
 ]
 
 [[tasks]]
 mutations = ["miscolor_join_2"]
 tasks = [
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))\", \"-1\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 15 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 19 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E))\", \"15\", \"20\"]" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))) -1)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 15 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 19 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E))) 15 20)" }] },
 ]
 
 [[tasks]]
 mutations = ["no_balance_insert_1"]
 tasks = [
-  { property = "InsertValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)\", \"-1\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-16) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-7) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))\", \"-6\", \"0\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-1) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))\", \"18\", \"1\", \"0\"]" }] },
+  { property = "InsertValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)) -1 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-16) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-7) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -6 0 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-2) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-1) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 18 0 (RBT.Tree.E))) 18 1 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["no_balance_insert_2"]
 tasks = [
-  { property = "InsertValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))\", \"-1\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 4 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 15 0 (RBT.Tree.E)) 19 0 (RBT.Tree.E)))\", \"17\", \"2\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 9 0 (RBT.Tree.E)))\", \"-4\", \"6\", \"0\"]" }] },
+  { property = "InsertValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))) -1 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 4 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 15 0 (RBT.Tree.E)) 19 0 (RBT.Tree.E)))) 17 2 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E)) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 9 0 (RBT.Tree.E)))) -4 6 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["swap_bc"]
 tasks = [
-  { property = "InsertValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 5 0 (RBT.Tree.E))) 18 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))\", \"4\", \"0\"]" }] },
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-19) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)))\", \"-13\"]" }] },
-  { property = "InsertPost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 6 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 7 0 (RBT.Tree.E)))\", \"1\", \"1\", \"0\"]" }] },
-  { property = "DeletePost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-12) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 5 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E))) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))\", \"0\", \"3\"]" }] },
-  { property = "InsertModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 5 0 (RBT.Tree.E))) 18 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))\", \"4\", \"0\"]" }] },
-  { property = "DeleteModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-19) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)))\", \"-13\"]" }] },
-  { property = "InsertInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-1) 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)) 15 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E)))\", \"1\", \"0\", \"0\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 6 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 7 0 (RBT.Tree.E)))\", \"1\", \"0\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 3 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E))) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))\", \"0\", \"2\", \"0\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E))) (-9) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-7) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)))\", \"0\", \"-11\"]" }] },
+  { property = "InsertValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 5 0 (RBT.Tree.E))) 18 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))) 4 0)" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-19) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)))) -13)" }] },
+  { property = "InsertPost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 6 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 7 0 (RBT.Tree.E)))) 1 1 0)" }] },
+  { property = "DeletePost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-12) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 5 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E))) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))) 0 3)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 5 0 (RBT.Tree.E))) 18 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))) 4 0)" }] },
+  { property = "DeleteModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-19) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E))) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)))) -13)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-1) 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)) 15 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E)))) 1 0 0 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 6 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 7 0 (RBT.Tree.E)))) 1 0 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 3 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E))) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))) 0 2 0)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-13) 0 (RBT.Tree.E)) (-12) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-11) 0 (RBT.Tree.E))) (-9) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-7) 0 (RBT.Tree.E)) 0 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 1 0 (RBT.Tree.E))) 2 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)))) 0 -11)" }] },
 ]
 
 [[tasks]]
 mutations = ["swap_cd"]
 tasks = [
-  { property = "InsertValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 4 0 (RBT.Tree.E)) 9 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 11 0 (RBT.Tree.E))\", \"0\", \"0\"]" }] },
-  { property = "DeleteValid", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))\", \"19\"]" }] },
-  { property = "InsertPost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))\", \"-4\", \"0\", \"0\"]" }] },
-  { property = "DeletePost", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 5 0 (RBT.Tree.E)) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E)))\", \"20\", \"0\"]" }] },
-  { property = "InsertModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 4 0 (RBT.Tree.E)) 9 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 11 0 (RBT.Tree.E))\", \"0\", \"0\"]" }] },
-  { property = "DeleteModel", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))\", \"19\"]" }] },
-  { property = "InsertInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)\", \"2\", \"-1\", \"0\", \"0\"]" }] },
-  { property = "InsertDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))\", \"-4\", \"0\", \"0\"]" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-3) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))\", \"8\", \"2\", \"0\"]" }] },
-  { property = "DeleteDelete", witnesses = [{ input = "[\"RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-9) 0 (RBT.Tree.E)) (-4) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 13 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 14 0 (RBT.Tree.E)))\", \"0\", \"3\"]" }] },
+  { property = "InsertValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 4 0 (RBT.Tree.E)) 9 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 11 0 (RBT.Tree.E))) 0 0)" }] },
+  { property = "DeleteValid", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))) 19)" }] },
+  { property = "InsertPost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))) -4 0 0)" }] },
+  { property = "DeletePost", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-4) 0 (RBT.Tree.E)) (-3) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 5 0 (RBT.Tree.E)) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 20 0 (RBT.Tree.E)))) 20 0)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 4 0 (RBT.Tree.E)) 9 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 11 0 (RBT.Tree.E))) 0 0)" }] },
+  { property = "DeleteModel", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E))) 19)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) 0 0 (RBT.Tree.E)) 1 0 (RBT.Tree.E)) 2 -1 0 0)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-20) 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E)) 12 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 19 0 (RBT.Tree.E)))) -4 0 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-3) 0 (RBT.Tree.E)) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 2 0 (RBT.Tree.E))) 4 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 6 0 (RBT.Tree.E)) 8 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 9 0 (RBT.Tree.E)))) 8 2 0)" }] },
+  { property = "DeleteDelete", witnesses = [{ input = "((RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.R) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-9) 0 (RBT.Tree.E)) (-4) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) (-2) 0 (RBT.Tree.E))) (-1) 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 0 0 (RBT.Tree.E))) 1 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 3 0 (RBT.Tree.E)) 13 0 (RBT.Tree.T (RBT.Color.B) (RBT.Tree.E) 14 0 (RBT.Tree.E)))) 0 3)" }] },
 ]

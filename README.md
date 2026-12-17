@@ -121,8 +121,8 @@ discard), as in `etna-rocq-rbt`.
 shrunk counterexample from the seed-0 campaign. For a found run in `results/rbt-seed0.jsonl`
 (the one with the shortest `counterexample` when both strategies found it), the witness is the
 `shrunk` value of that row rerun with `--shrink` (same property, strategy, seed, size and
-attempts), as a JSON array of the inputs' Lean `repr`s in argument order, with each `repr`'s
-whitespace collapsed to single spaces.
+attempts), written as `(arg1 arg2 ...)`: the inputs' Lean `repr`s in argument order, whitespace
+collapsed, each non-atomic argument in parentheses (the same form as the Rocq workloads).
 
 In `results/rbt-seed0.jsonl`, `variant` names the mutant under test (`Sf`: the correct code).
 The campaign ran in the port, where each mutant was its own module; here a row is reproduced by
@@ -168,6 +168,5 @@ branch; see its `PROOFS.md`.
 - **Budget.** `solve` passes `--seed ${seed}` and keeps the runner's default 200000 attempts
   (the campaign used 10^5); the runner does not catch `SIGTERM`, so a timed-out trial has no
   counts.
-- **Witness format.** Witness inputs are JSON arrays of Lean `repr`s, not the Rocq workload's
-  s-expressions; no `test`/`shrink` capability consumes them yet.
+- **Witnesses are not consumed yet:** no `test`/`shrink` capability reads them.
 - Only the `solve` capability is provided.
