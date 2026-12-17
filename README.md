@@ -1,0 +1,168 @@
+# etna-lean-rbt
+
+RBT (red-black tree) property-based testing workload for
+[Etna](https://github.com/alpaylan/etna-cli), in Lean 4.
+
+ETNA's RBT workload ported to native Lean 4 (no extraction), so the bug-quantification claims
+on the `bug-quantification-proofs` branch are proved over the workload code itself and trust
+nothing beyond Lean's kernel.
+
+- Lean `v4.36.0`, Plausible `v4.36.0` (through the shared library).
+- Source: github.com/jwshii/etna, `workloads/Coq/RBT` (line-by-line port of `etna-rocq-rbt`
+  `80901a5e`), and `workloads/Haskell/RBT` (the Kahrs-style deletion, after
+  `Untyped.hs`). `no_balance_insert_2` uses `ins x vx b`, as in `etna-rocq-rbt`, rather than
+  `jwshii/etna`'s `insert x vx b`.
+- Shared support library: [etna-lean-lib](https://github.com/alpaylan/etna-lean-lib)
+  (`EtnaLean.Prop`, `EtnaLean.Test`, `EtnaLean.Runner`).
+- Part of [ephyra](https://github.com/datadog-labs/ephyra).
+
+## Usage
+
+```
+etna experiment create my-exp
+etna workload add https://github.com/alpaylan/etna-lean-rbt
+```
+
+Directly, on the code currently active in `Impl.lean`:
+
+```
+lake build
+lake exe etna list
+lake exe etna RBT active <property|all> <strategy> [--seed N] [--size N] [--attempts N]
+lake exe etna RBT active all bespoke --seed 0 --attempts 2000
+```
+
+To test a mutant, activate it with [marauders](https://github.com/alpaylan/marauders), rebuild,
+and run; `marauders reset` restores the correct code:
+
+```
+marauders set --variant insert_1 --path EtnaLean/RBT/Impl.lean
+lake build
+lake exe etna RBT active InsertPost bespoke --seed 0 --attempts 100000
+marauders reset --path EtnaLean/RBT/Impl.lean
+```
+
+The workload has a single variant, `active`: whatever code is active in `Impl.lean` (the
+correct code when no mutation is set). The name is this repo's choice; etna-cli does not
+interpret it (`steps.json` passes it literally). One JSON line per (property, strategy) run,
+on stdout: `{"workload", "variant", "property", "strategy", "seed", "size", "attempts", "tests",
+"discards", "gen_errors", "foundbug", "time_s", "counterexample"}`; `counterexample` is the
+list of the inputs' `repr`s, in the test's argument order, or `null`. The default is
+`--attempts 200000`, `--size 10`, `--seed 0`. A run is deterministic per seed.
+
+## Layout
+
+```
+EtnaLean/RBT/Base.lean        Color, Tree, fuel (shared by the correct code and every mutant)
+EtnaLean/RBT/Impl.lean        the implementation; the mutants are marauders variations
+EtnaLean/RBT/Props.lean       the properties, as a record
+EtnaLean/RBT/SpecLib.lean     the specification's reference functions (isRBT, toList, models)
+EtnaLean/RBT/Spec.lean        the 10 properties, over the active code (RBT.Impl)
+EtnaLean/RBT/Strategies.lean  the generator strategies and the property tests
+EtnaLean/RBT/Registry.lean    the runner's workload (RBT.workload, variant `active`)
+Main.lean                     the runner (Etna.runMain [RBT.workload])
+results/rbt-seed0.jsonl       the campaign (seed 0, 10^5 attempts per run)
+```
+
+### Mutations and marauders
+
+`Impl.lean` marks the mutants in marauders' Lean comment syntax
+([marauders](https://github.com/alpaylan/marauders), marker `|`), so `marauders list` and
+etna-cli see all 15:
+
+```
+  /-| -/
+  <base (correct) code>
+  /-|| swap_cd -/
+  /-|
+  <the variant's code>
+  -/
+  /- |-/
+```
+
+`marauders set --variant <m>` comments the base code out and uncomments variant `m` in every
+variation that has one; `marauders reset` restores the file byte for byte. Mutants are selected
+this way only: there is no generated per-mutant code. Before building, etna-cli resets every variation
+and activates the test's mutation in `Impl.lean` (`marauders::reset_all` + `set_variant`); the
+build step is `lake build`, and the `solve` capability runs
+`lake exe etna RBT active ${property} ${strategy} --seed ${seed}` on the code it built.
+
+## Strategies
+
+- `bespoke`: `BespokeGenerator.v`'s `gen_tree 20`: picks `sz ∈ [1, 20]`, generates `sz`
+  pairs with keys in `[-20, 20]` and arbitrary `Int` values, and inserts them into `E` with the
+  correct insert (a private, unmarked copy of `Impl.lean`'s base `insert` in
+  `Strategies.lean`). Key arguments are drawn from `[-20, 20]`, values from `Arbitrary Int`.
+  **Deviation from ETNA:** Coq ETNA's `gen_tree` builds the trees with `Impl.v`'s, possibly
+  mutated, `insert`; this port builds them with the correct insert, so the input distribution
+  does not depend on the active mutant (as in the port's campaign).
+- `typeBased`: `TypeBasedGenerator.v`: derived `Arbitrary` for `Color` and `Tree`, and
+  `Arbitrary Int` for keys and values.
+
+## Properties
+
+`InsertValid`, `DeleteValid`, `InsertPost`, `DeletePost`, `InsertModel`, `DeleteModel`,
+`InsertInsert`, `InsertDelete`, `DeleteInsert`, `DeleteDelete` (`Spec.v`, line by line).
+Whenever `delete` returns `none` (fuel exhausted), the property evaluates to `false` (not a
+discard), as in `etna-rocq-rbt`.
+
+## Mutations
+
+`delete_4`, `insert_1`, `insert_2`, `insert_3`, `delete_5`, `miscolor_insert`,
+`miscolor_delete`, `miscolor_balLeft`, `miscolor_balRight`, `miscolor_join_1`,
+`miscolor_join_2`, `no_balance_insert_1`, `no_balance_insert_2`, `swap_bc`, `swap_cd`.
+
+`etna.toml` lists, per mutation, every property the campaign found, with one witness each: the
+`counterexample` of a found run in `results/rbt-seed0.jsonl` (the shortest one when both
+strategies found it), as a JSON array of the inputs' Lean `repr`s in argument order.
+
+In `results/rbt-seed0.jsonl`, `variant` names the mutant under test (`Sf`: the correct code).
+The campaign ran in the port, where each mutant was its own module; here a row is reproduced by
+`marauders set --variant <variant>` (nothing for `Sf`), `lake build`, and
+`lake exe etna RBT active <property> <strategy> --seed <seed> --size <size> --attempts <attempts>`,
+which gives the same `foundbug`, `counterexample` and `tests` (the printed `variant` is
+`active`).
+
+## Campaign results
+
+From the port's status (2026-12-15):
+
+Ported from `etna-rocq-rbt` (`80901a5e`): 15 mutants, 10 properties, `bespoke` (`gen_tree 20`)
+and `typeBased` strategies. `Sf` passes all 10 properties under both strategies.
+- **Campaign** (`results/rbt-seed0.jsonl`, 320 runs, 10^5 attempts): **58/58** non-union ETNA
+  tasks found (plus 2 extra finds: `delete_5`/`miscolor_insert` × `InsertDelete`). `bespoke`
+  caught all 60/60; `typeBased` caught 27/60.
+
+## Findings about ETNA's RBT workload
+
+- **Two finds outside ETNA's task list.** `delete_5` × `InsertDelete` and `miscolor_insert` ×
+  `InsertDelete` fail, but are not tasks in ETNA's task list (`tool/benchtool/Tasks.py`).
+- **Fuel.** `Impl.v`'s `fuel` is `Axiom fuel : nat. Extract Constant fuel => "100000".`; here it
+  is a definition with the extracted value. The correct code's deletion needs a bound on the
+  input: fix correctness (FC) for the 7 delete mutants is RESTRICTED (`2 * Sf.size t < fuel`),
+  symbolically refuted without the bound, and fix sufficiency for `delete_5` is RESTRICTED
+  (`2 * height t < fuel`). Bug sufficiency needs no bound: fuel exhaustion returns `none`,
+  which falsifies the `Delete*` properties.
+- **`no_balance_insert_2`** differs between `jwshii/etna` (`insert x vx b`) and `etna-rocq-rbt`
+  (`ins x vx b`); this port follows `etna-rocq-rbt`.
+
+The proofs (blind predicates and claims per mutant, and the correct-code library) are on the
+[`bug-quantification-proofs`](https://github.com/alpaylan/etna-lean-rbt/tree/bug-quantification-proofs)
+branch; see its `PROOFS.md`.
+
+## Open questions
+
+- **Result protocol.** The runner (etna-lean-lib's `Etna.runMain`) prints `foundbug` (a
+  boolean) and no `status` field; ETNA's result protocol expects `status` (`FoundBug`,
+  `Finished`, ...). etna-cli records any JSON object on stdout, so the runs are stored, but
+  status-based reports need a mapping (in the library or an adapter).
+- **Mutation sets.** A test with more than one mutation activates all of them in `Impl.lean`
+  (one `set_variant` each) and the runner tests the combined code; the campaign and
+  `etna.toml`'s tasks only cover single mutations, and of two mutants of the same variation
+  (e.g. `insert_1` and `insert_2`) only the last one set is active.
+- **Budget.** `solve` passes `--seed ${seed}` and keeps the runner's default 200000 attempts
+  (the campaign used 10^5); the runner does not catch `SIGTERM`, so a timed-out trial has no
+  counts.
+- **Witness format.** Witness inputs are JSON arrays of Lean `repr`s, not the Rocq workload's
+  s-expressions; no `test`/`shrink` capability consumes them yet.
+- Only the `solve` capability is provided.
